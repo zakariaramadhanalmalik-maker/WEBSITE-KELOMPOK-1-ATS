@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER ARIMA vs SARIMA — Game Presentasi Time Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Retro Mario HUD -->
+    <header id="hud" class="hud">
+      <div class="hud-left">
+        <span class="hud-brand">ANALISIS TIME SERIES • KELAS B</span>
+        <span id="hud-world" class="hud-world">WORLD 1-1</span>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-coin">
+          <span class="coin-icon" aria-hidden="true"></span>
+          <span id="hud-coins">× 01</span>
+        </div>
+        <div class="hud-progress-wrap" title="Progres Stage Presentasi">
+          <span id="hud-slide-num" class="hud-slide-num">1/9</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-autorun" class="hud-btn" title="Mode Auto-Jalan ke Rintangan Berikutnya (Tombol R)">
+          ▶ AUTO
+        </button>
+        <button id="btn-sound" class="hud-btn" title="Aktifkan/Matikan Efek Suara 8-bit (Tombol M)">
+          🔊 SFX
+        </button>
+        <button id="btn-open-slide" class="hud-btn hud-btn-gold" title="Buka Slide Stage Saat Ini (Tombol S)">
+          📄 SLIDE
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Viewport -->
+    <main class="game-stage">
+      <canvas id="game-canvas"></canvas>
+
+      <button id="btn-skip-cutscene" class="skip-boss-floating hidden" title="Lewati Cutscene ke Slide Penutup">
+        ⏭ LEWATI CUTSCENE
+      </button>
+
+      <!-- Floating Prompt Banner when approaching/clearing obstacle -->
+      <div id="game-toast" class="game-toast hidden">
+        <span id="game-toast-text">LEWATI RINTANGAN UNTUK MEMBUKA SLIDE!</span>
+      </div>
+
+      <!-- Bottom Presenter Mini-Map & Controls -->
+      <div id="presenter-dock" class="presenter-dock">
+        <div id="controls-hint" class="controls-hint hidden">
+          <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> Gerak</span>
+          <span><kbd>SPACE</kbd> / <kbd>↑</kbd> Lompat</span>
+          <span><kbd>ENTER</kbd> Lanjut Slide</span>
+          <span><kbd>R</kbd> Auto-Jalan</span>
+        </div>
+
+        <nav id="stage-map" class="stage-map" aria-label="Peta Stage Presentasi">
+          <!-- Populated dynamically with 1..9 stage pills -->
+        </nav>
+      </div>
+
+      <!-- On-screen Touch Controls (Mobile / Tablet / Smartboard) -->
+      <div class="touch-controls" aria-label="Kontrol Sentuh">
+        <div class="touch-dpad">
+          <button id="touch-left" class="touch-btn" aria-label="Kiri">◀</button>
+          <button id="touch-right" class="touch-btn" aria-label="Kanan">▶</button>
+        </div>
+        <button id="touch-jump" class="touch-btn touch-jump" aria-label="Lompat">LOMPAT ▲</button>
+      </div>
+    </main>
+
+    <!-- Retro 2D Arcade Landing Page / Start Screen -->
+    <div id="landing-screen" class="landing-screen" role="region" aria-label="Halaman Pembuka Game Presentasi">
+      <div class="landing-arcade-top">
+        <span>1P &nbsp;KELAS B</span>
+        <span>WORLD 1-1</span>
+        <span>SAINS DATA 2026</span>
+      </div>
+
+      <div class="landing-card">
+        <div class="landing-badge">★ GAME PRESENTASI 2D INTERAKTIF ★</div>
+        <div class="cover-logo">
+          <div class="super-tag">SUPER</div>
+          <div class="vs-row">
+            <span class="logo-arima">ARIMA</span>
+            <span class="logo-vs">VS</span>
+            <span class="logo-sarima">SARIMA</span>
+          </div>
+          <div class="cover-ribbon">PERAMALAN CURAH HUJAN TAWANGMANGU • 2016–2025</div>
+        </div>
+
+        <p class="landing-desc">
+          Lewati setiap rintangan di dunia 2D untuk membuka <strong>9 Slide Materi</strong> — dari latar belakang,
+          metode Box–Jenkins, evaluasi 2025, hingga Boss Cutscene &amp; Sesi Tanya Jawab!
+        </p>
+
+        <div class="landing-actions">
+          <button id="btn-start-presentation" class="start-btn-main">
+            ▶ MEMULAI PRESENTASI
+          </button>
+          <button id="btn-start-auto" class="start-btn-sub" title="Mulai dengan mode Auto-Jalan aktif">
+            🤖 MULAI + AUTO-JALAN
+          </button>
+        </div>
+
+        <div class="landing-press-hint">PRESS ENTER / SPACE OR CLICK START</div>
+
+        <div class="landing-footer-credit">
+          PRODI SAINS DATA • FAKULTAS SAINS DAN TEKNOLOGI • UIN K.H. ABDURRAHMAN WAHID PEKALONGAN
+        </div>
+      </div>
+    </div>
+
+    <!-- Pre-Boss Portrait Dialogue Cutscene Overlay -->
+    <div id="boss-dialogue-overlay" class="boss-dialogue-overlay hidden" role="dialog" aria-modal="true" aria-label="Cutscene Dialog Mario dan Bowser">
+      <div class="dlg-stage">
+        <div id="dlg-card-mario" class="dlg-character dlg-mario">
+          <div class="dlg-frame-outer">
+            <div class="dlg-frame-inner dlg-bg-mario">
+              <div class="dlg-corner-steps dlg-steps-red" aria-hidden="true"></div>
+              <canvas id="portrait-mario" width="208" height="208" class="dlg-portrait-canvas"></canvas>
+            </div>
+          </div>
+          <div class="dlg-caption-box">
+            <div class="dlg-speaker-tag tag-mario">MARIO</div>
+            <p id="dlg-text-mario" class="dlg-text"></p>
+          </div>
+        </div>
+
+        <div id="dlg-card-bowser" class="dlg-character dlg-bowser">
+          <div class="dlg-frame-outer">
+            <div class="dlg-frame-inner dlg-bg-bowser">
+              <div class="dlg-corner-steps dlg-steps-yellow" aria-hidden="true"></div>
+              <canvas id="portrait-bowser" width="208" height="208" class="dlg-portrait-canvas"></canvas>
+            </div>
+          </div>
+          <div class="dlg-caption-box">
+            <div class="dlg-speaker-tag tag-bowser">BOWSER</div>
+            <p id="dlg-text-bowser" class="dlg-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dlg-controls">
+        <span class="dlg-hint">Klik layar atau tekan <kbd>SPACE</kbd> / <kbd>ENTER</kbd> untuk lanjut</span>
+        <div class="dlg-btn-row">
+          <button id="btn-dlg-next" class="dlg-btn dlg-btn-next">LANJUT ▶</button>
+          <button id="btn-dlg-skip" class="dlg-btn dlg-btn-skip">⏭ LEWATI</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide Modal Overlay -->
+    <div id="slide-overlay" class="slide-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="slide-modal-title">
+      <div class="slide-modal">
+        <!-- Retro Modal Top Bar -->
+        <div class="slide-modal-topbar">
+          <div class="slide-topbar-meta">
+            <span id="slide-world-badge" class="badge-world">WORLD 1-1</span>
+            <span id="slide-stage-badge" class="badge-stage">OPENING • COVER</span>
+          </div>
+          <div class="slide-topbar-actions">
+            <span id="slide-counter-badge" class="badge-counter">1 / 9</span>
+            <button id="btn-close-slide" class="modal-close-btn" title="Tutup & Kembali ke Game (ESC)">✕</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Slide Content Area -->
+        <div id="slide-content" class="slide-content">
+          <!-- Rendered by slides.js -->
+        </div>
+
+        <!-- Modal Footer Navigation -->
+        <div class="slide-modal-footer">
+          <button id="btn-prev-slide" class="nav-btn nav-btn-secondary">◀ SLIDE SEBELUMNYA</button>
+          <div class="footer-center-hint">
+            Tekan <kbd>SPACE</kbd> atau <kbd>ENTER</kbd> untuk lanjut bermain
+          </div>
+          <button id="btn-continue-game" class="nav-btn nav-btn-primary">
+            LANJUT MAIN ▶
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="slides.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
