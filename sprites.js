@@ -45,7 +45,12 @@
     V: "#D1D5DB", // Horn / spike shadow
     P: "#991B1B", // Dark crimson
     Z: "#F97316", // Flame orange
-    E: "#FDE047"  // Bright yellow
+    E: "#FDE047", // Bright yellow
+    I: "#2E4A9E", // Distant indigo castle shadow
+    U: "#475569", // Distant slate castle highlight
+    F: "#F472B6", // Peach light pink gown
+    J: "#EC4899", // Peach deep pink trim / gem
+    Q: "#38BDF8"  // Peach bright blue eyes / brooch
   };
 
   // Mario Idle / Stand (14x16)
@@ -548,6 +553,144 @@
     "....KKKKKKKKKKKKKKKKKKK..."
   ];
 
+  // Distant Castle Silhouette (26x20)
+  const CASTLE_SILHOUETTE = [
+    "............RR............",
+    "............IR............",
+    "............I.............",
+    ".........I.IU.I.I.........",
+    ".........IIUUUIII.........",
+    ".........IIUUUUII.........",
+    "..I.I....IIUIIUII....I.I..",
+    "..III....IIUUUUII....III..",
+    "..IUI.I..IIUUUUII..I.IUI..",
+    "..IUIII..IIUIIUII..IIIUI..",
+    "..IUUUUIIIUUUUUUIIIUUUUI..",
+    "..IUUUUUUUUIUUUIUUUUUUUI..",
+    ".IIUUU.UUUIIUUIIUUU.UUUII.",
+    ".IIUUUUUUUUIIUIIUUUUUUUUII",
+    "IIUUUUUUUUIIUUUIIUUUUUUUII",
+    "IIUUUUUUUUUI..IUUUUUUUUUII",
+    "IIUUUUUUUUI....IUUUUUUUUII",
+    "IIUUUUUUUUI....IUUUUUUUUII",
+    "IIUUUUUUUUI....IUUUUUUUUII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIII"
+  ];
+
+  // Pixel Wildflower Clusters (8x7)
+  const FLOWER_RED = [
+    ".RR..RR.",
+    "RYYRRYYR",
+    ".RR..RR.",
+    "...MM...",
+    ".G.MM.G.",
+    "..GMMG..",
+    "...DD..."
+  ];
+
+  const FLOWER_GOLD = [
+    "..EEEE..",
+    ".EYWWYE.",
+    "..EEEE..",
+    "...MM...",
+    "..GMMG..",
+    ".G.MM.G.",
+    "...DD..."
+  ];
+
+  // Fluttering Pixel Butterfly (8x6)
+  const BUTTERFLY_1 = [
+    ".EE..EE.",
+    "EZEKKEZE",
+    "EZWKKWZE",
+    ".EEKKEE.",
+    ".ZE..EZ.",
+    "..E..E.."
+  ];
+
+  const BUTTERFLY_2 = [
+    "...EE...",
+    "..EKKE..",
+    "..EKKZ..",
+    "...KK...",
+    "..EZZE..",
+    "...EE..."
+  ];
+
+  // Princess Peach Idle (14x18)
+  const PEACH_IDLE = [
+    ".....KKKK.....",
+    "....KYJEYK....",
+    "....KYYYYK....",
+    "...KEEEEEEK...",
+    "..KEESSSSEEK..",
+    "..KESQSSQSEK..",
+    "..KEESSSSEEK..",
+    "...KEESSSEK...",
+    "..KEEKFFKEEK..",
+    "..KEKFFFFKEK..",
+    ".KWKKFQFFKKWK.",
+    "..K.KFFFFK.K..",
+    "...KFFFFFFK...",
+    "..KFFJFFJFFK..",
+    "..KFFFFFFFFK..",
+    ".KFFJJFFJJFFK.",
+    ".KJJFFFFFFJJK.",
+    "..KKKKKKKKKK.."
+  ];
+
+  // Princess Peach Happy / Rescued Waving Pose (14x18)
+  const PEACH_HAPPY = [
+    ".....KKKK.....",
+    "....KYJEYK....",
+    "....KYYYYK....",
+    "...KEEEEEEK...",
+    "..KEESSSSEEK..",
+    "..KESQSSQSEK..",
+    "..KEESSSSEEK..",
+    ".KWKEESSSEKWK.",
+    ".KWKKFFFFKKWK.",
+    "..KKFFFFFFKK..",
+    "...KEFQFFEK...",
+    "...KFFFFFFK...",
+    "..KFFJFFJFFK..",
+    "..KFFFFFFFFK..",
+    ".KFFFFFFFFFFK.",
+    ".KFFJJFFJJFFK.",
+    ".KJJFFFFFFJJK.",
+    "..KKKKKKKKKK.."
+  ];
+
+  // Close-up Cutscene Portrait: Princess Peach (26x26, facing left)
+  const PEACH_PORTRAIT = [
+    ".........KK....KK.........",
+    "........KYYK..KYYK........",
+    ".......KYJYKYYKYQYK.......",
+    ".......KYYYYYYYYYYK.......",
+    ".......KYYYYYYOOYYK.......",
+    "......KEEEEEEEEEEEEK......",
+    ".....KEEEEEEEEEEEEEEK.....",
+    "....KEEEEYYEEEEEEEYEEK....",
+    "....KEEYSSSSSSSSEEEEEK....",
+    "....KEESSSSSSSSSSEEEEK....",
+    "....KESSSKKSSSSKKSEEEK....",
+    "....KESSKQQKSSKQQKSEEK....",
+    "....KESSKWWKSSKWWKSEEK....",
+    "....KEESSSSSSSSSSSEEEK....",
+    "....KEESSSSJJSSSKEEEEK....",
+    ".....KEESSSSSSSKEEEEEK....",
+    ".....KEYSSSSSSSEEEEEEK....",
+    "......KKYSSSSSEEEEEEK.....",
+    ".......KKEEEESEEEEEK......",
+    "......KFFKSSSSKFFKK.......",
+    ".....KFFFFKWWKFFFFK.......",
+    "....KFFFFFFQQFFFFFFK......",
+    "....KFFFFFFFFFFJJFFK......",
+    "....KFFFFJFFFFFFJFFK......",
+    "....KJJFFFFFFFFFFJJK......",
+    "....KKKKKKKKKKKKKKKK......"
+  ];
+
   window.SPRITES = {
     marioIdle: createSpriteCanvas(MARIO_IDLE, PAL, 3),
     marioWalk1: createSpriteCanvas(MARIO_WALK1, PAL, 3),
@@ -576,6 +719,14 @@
     bush: createSpriteCanvas(BUSH, PAL, 4),
     sun: createSpriteCanvas(SUN, PAL, 4),
     marioPortrait: createSpriteCanvas(MARIO_PORTRAIT, PAL, 8),
-    bowserPortrait: createSpriteCanvas(BOWSER_PORTRAIT, PAL, 8)
+    bowserPortrait: createSpriteCanvas(BOWSER_PORTRAIT, PAL, 8),
+    castleSilhouette: createSpriteCanvas(CASTLE_SILHOUETTE, PAL, 4),
+    flowerRed: createSpriteCanvas(FLOWER_RED, PAL, 3),
+    flowerGold: createSpriteCanvas(FLOWER_GOLD, PAL, 3),
+    butterfly1: createSpriteCanvas(BUTTERFLY_1, PAL, 3),
+    butterfly2: createSpriteCanvas(BUTTERFLY_2, PAL, 3),
+    peachIdle: createSpriteCanvas(PEACH_IDLE, PAL, 3),
+    peachHappy: createSpriteCanvas(PEACH_HAPPY, PAL, 3),
+    peachPortrait: createSpriteCanvas(PEACH_PORTRAIT, PAL, 8)
   };
 })();

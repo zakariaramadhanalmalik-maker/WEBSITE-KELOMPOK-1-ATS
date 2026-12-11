@@ -19,6 +19,7 @@
       <div class="hud-left">
         <span class="hud-brand">ANALISIS TIME SERIES • KELAS B</span>
         <span id="hud-world" class="hud-world">WORLD 1-1</span>
+        <span id="hud-char-badge" class="hud-char-badge">P1: ALIMIN</span>
       </div>
 
       <div class="hud-center">
@@ -79,6 +80,9 @@
         </div>
         <button id="touch-jump" class="touch-btn touch-jump" aria-label="Lompat">LOMPAT ▲</button>
       </div>
+
+      <!-- Contextual Castle Door Enter / Exit Action Button -->
+      <button id="btn-castle-door" class="castle-door-btn hidden" type="button">🏰 MASUK KASTIL [↑ / E]</button>
     </main>
 
     <!-- Retro 2D Arcade Landing Page / Start Screen -->
@@ -102,16 +106,22 @@
         </div>
 
         <p class="landing-desc">
-          Lewati setiap rintangan di dunia 2D untuk membuka <strong>9 Slide Materi</strong> — dari latar belakang,
-          metode Box–Jenkins, evaluasi 2025, hingga Boss Cutscene &amp; Sesi Tanya Jawab!
+          Lewati setiap rintangan 2D untuk membuka <strong>9 Slide Materi</strong>, Parkour Kastil &amp; Sesi Tanya Jawab!
         </p>
+
+        <section class="char-select-section" aria-label="Pemilihan Karakter">
+          <div class="char-select-title">PILIH KARAKTER TIM (STATISTIK &amp; KEMAMPUAN UNIK)</div>
+          <div id="character-grid" class="character-grid" role="radiogroup" aria-label="Daftar Karakter">
+            <!-- Populated dynamically from window.CHARACTERS -->
+          </div>
+        </section>
 
         <div class="landing-actions">
           <button id="btn-start-presentation" class="start-btn-main">
-            ▶ MEMULAI PRESENTASI
+            ▶ START GAME
           </button>
           <button id="btn-start-auto" class="start-btn-sub" title="Mulai dengan mode Auto-Jalan aktif">
-            🤖 MULAI + AUTO-JALAN
+            🤖 START + AUTO-JALAN
           </button>
         </div>
 
@@ -198,6 +208,8 @@
 
   <script src="audio.js"></script>
   <script src="sprites.js"></script>
+  <script src="karakter/karakter-data.js"></script>
+  <script src="characters.js"></script>
   <script src="slides.js"></script>
   <script src="game.js"></script>
 </body>
